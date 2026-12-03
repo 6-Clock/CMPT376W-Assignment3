@@ -4,27 +4,39 @@ These instructions are for everyone. They should work the same way on every mach
 
 ## Things you need
 
-* Python 3.8 or newer, plus pip.
-* A network connection so LogLens can upload your files for checking.
+* Python 3.10 or newer, to check you version `python --version`
+* A network connection so LogLens can upload your files for checking.s
 * A file containing logs from your computer or a work system.
 
 ## Getting the program
 
-Get LogLens from the GitHub website. Look for the green button and download a ZIP. Then extract it. Make sure you are in the right place in the terminal, because you will need that later. Once everything is done, you can install it.
+Get LogLens from the GitHub website. 
+1. In the repo page, select the button [Code], and Download ZIP
 
-Run this command:
+2. Extract the ZIP
 
-pip install loglens
+3. Open terminal and cd into the directory and follow instructions in INSTALL.md
+
+Make sure you are in the right directory in the terminal. 
+This will run as a script so no installation of packages are needed.
 
 Then move on to the next step.
 
 ## Running a check
 
-First, take a CSV file from your logging system and put it in the project directory. It needs the columns `date`, `severity`, and `details` or the tool might fail. Running it is easy:
+First, take a CSV file from your logging system and put it in the project directory. It needs the columns `timestamp`, `level`, and `message` or the tool might fail. Running it is easy:
 
 python loglens.py data/sample_logs.csv
 
-For your own files, type `python loglens.py --file /Users/alex/Desktop/system-log.csv --level error`. This will print results when the analysis is over. You can find the example data in the project somewhere.
+For your own files, type `python loglens.py –file path/to/your-log.CSV –level ERROR`. This will print results when the analysis is over. 
+
+There is example in the README.md, which would be copy below
+Run the following command after you have found the correct folder:  
+
+`python loglens.py --file data/sample_logs.csv --level ERROR`
+
+The expected result would be:
+`“Records matching ERROR: 2”`
 
 ## Problems and fixes
 
